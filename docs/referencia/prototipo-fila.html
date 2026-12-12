@@ -1,0 +1,612 @@
+<meta charset="utf-8">
+<title>Fila de engajamento CX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: cabeçalho, filtros e contadores no topo; lista em grade de colunas; painel lateral à direita */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface-2:#edf0f4; --line:#dde2e8; --line-strong:#c4ccd6;
+  --fg:#17202b; --muted:#5a6776; --accent:#1e5a83; --accent-hover:#164866; --accent-fg:#ffffff; --accent-soft:#e2edf5;
+  --red-fg:#b42318; --red-bg:#fdece9; --red-dot:#d92d20;
+  --yel-fg:#835400; --yel-bg:#fcf0d4; --yel-dot:#dc9c00;
+  --grn-fg:#166437; --grn-bg:#e1f3e7; --grn-dot:#2a9a57;
+  --wa:#17784a; --wa-hover:#105c38; --wa-fg:#ffffff;
+  --shadow:0 12px 32px rgba(16,24,40,.16);
+  --backdrop:rgba(15,22,32,.32);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10151c; --surface:#171e27; --surface-2:#1f2833; --line:#2a3542; --line-strong:#3a4757;
+    --fg:#e5eaf0; --muted:#98a5b4; --accent:#74b2dd; --accent-hover:#93c4e6; --accent-fg:#0b1620; --accent-soft:#1a3043;
+    --red-fg:#ff9d91; --red-bg:#3a1b18; --red-dot:#f04438;
+    --yel-fg:#f3c357; --yel-bg:#33280f; --yel-dot:#e6ad26;
+    --grn-fg:#86d9a6; --grn-bg:#153020; --grn-dot:#3dbd70;
+    --wa:#2c9c65; --wa-hover:#36b376; --wa-fg:#06140c;
+    --shadow:0 12px 32px rgba(0,0,0,.5);
+    --backdrop:rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10151c; --surface:#171e27; --surface-2:#1f2833; --line:#2a3542; --line-strong:#3a4757;
+  --fg:#e5eaf0; --muted:#98a5b4; --accent:#74b2dd; --accent-hover:#93c4e6; --accent-fg:#0b1620; --accent-soft:#1a3043;
+  --red-fg:#ff9d91; --red-bg:#3a1b18; --red-dot:#f04438;
+  --yel-fg:#f3c357; --yel-bg:#33280f; --yel-dot:#e6ad26;
+  --grn-fg:#86d9a6; --grn-bg:#153020; --grn-dot:#3dbd70;
+  --wa:#2c9c65; --wa-hover:#36b376; --wa-fg:#06140c;
+  --shadow:0 12px 32px rgba(0,0,0,.5);
+  --backdrop:rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px;display:flex;flex-direction:column;gap:18px}
+
+/* Cabeçalho */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.who{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.who strong{color:var(--fg);font-weight:600}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.proto{font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:8px;padding:8px 12px}
+
+/* Filtros */
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px}
+.field > span{font-size:12px;font-weight:600;color:var(--muted)}
+select{appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23889' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line-strong);border-radius:8px;padding:7px 30px 7px 10px;min-width:170px;cursor:pointer}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:2px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:5px 11px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--fg);font-weight:600}
+.seg .dot{width:8px;height:8px}
+
+/* Contadores */
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.counter{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.counter:hover{border-color:var(--line-strong)}
+.counter[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.counter .lbl{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);font-weight:500}
+.counter .num{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.counter.late .num{color:var(--red-fg)}
+.counter .sub{font-size:11.5px;color:var(--muted)}
+.late-icon{width:10px;height:10px;border-radius:2px;background:var(--red-dot);transform:rotate(45deg)}
+
+/* Lista */
+.listbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.listbar .meta{color:var(--muted);font-size:13px}
+.chip-filter{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:3px 6px 3px 10px;font-size:12.5px}
+.chip-filter button{border:0;background:var(--surface-2);border-radius:50%;width:18px;height:18px;cursor:pointer;line-height:1;padding:0}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cols,.row{display:grid;grid-template-columns:104px minmax(170px,1.15fr) minmax(220px,2fr) 172px 150px;gap:14px;align-items:center;padding:11px 16px}
+.cols{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--surface-2)}
+.row.sel{background:var(--accent-soft)}
+.row.closed .who-cell strong,.row.closed .reasons{opacity:.7}
+.who-cell{min-width:0;display:flex;flex-direction:column}
+.who-cell strong{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who-cell small{color:var(--muted);font-size:12.5px}
+.reasons{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.reason{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dot{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block}
+.dot.vermelho{background:var(--red-dot)} .dot.amarelo{background:var(--yel-dot)} .dot.verde{background:var(--grn-dot)}
+.seal{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;justify-self:start}
+.seal::before{content:"";width:8px;height:8px;border-radius:50%}
+.seal.vermelho{background:var(--red-bg);color:var(--red-fg)} .seal.vermelho::before{background:var(--red-dot)}
+.seal.amarelo{background:var(--yel-bg);color:var(--yel-fg)} .seal.amarelo::before{background:var(--yel-dot)}
+.seal.verde{background:var(--grn-bg);color:var(--grn-fg)} .seal.verde::before{background:var(--grn-dot)}
+.due{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.due b{font-weight:600}
+.due.late b{color:var(--red-fg)}
+.due small{color:var(--muted);font-size:12px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:2px 9px;border-radius:6px;justify-self:start;white-space:nowrap}
+.st.aberto{border:1px solid var(--line-strong)}
+.st.contatado{background:var(--accent-soft);color:var(--accent)}
+.st.fechado{background:var(--surface-2);color:var(--muted)}
+.empty{padding:36px 16px;text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:12.5px}
+.linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;border:1px solid transparent;text-decoration:none;font-size:13.5px}
+.btn.primary{background:var(--accent);color:var(--accent-fg)} .btn.primary:hover{background:var(--accent-hover)}
+.btn.secondary{background:var(--surface);color:var(--fg);border-color:var(--line-strong)} .btn.secondary:hover{background:var(--surface-2)}
+.btn.wa{background:var(--wa);color:var(--wa-fg)} .btn.wa:hover{background:var(--wa-hover)}
+.btn.ghost{background:transparent;color:var(--muted);padding:6px 8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* Painel lateral */
+.backdrop{position:fixed;inset:0;background:var(--backdrop);z-index:20}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);z-index:21;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);animation:slide .18s ease-out}
+@keyframes slide{from{transform:translateX(24px)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.panel{animation:none}}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.p-head h2{margin:0 0 6px;font-size:18px;font-weight:700;text-wrap:balance}
+.p-head .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.close{border:0;background:var(--surface-2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px;line-height:1;flex:none}
+.p-body{overflow-y:auto;padding:16px 20px 28px;display:flex;flex-direction:column;gap:20px}
+.sec h3{margin:0 0 8px;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;margin:0}
+.dl dt{color:var(--muted)} .dl dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.progress{display:flex;align-items:center;gap:8px}
+.bar{flex:1;max-width:140px;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.deadline{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.deadline .big{font-size:16px;font-weight:700}
+.deadline.late .big{color:var(--red-fg)}
+.deadline p{margin:0;color:var(--muted);font-size:13px}
+.why{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.why li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;align-items:baseline}
+.why li .dot{transform:translateY(-1px)}
+.why b{font-weight:600}
+.why p{grid-column:2;margin:0;color:var(--muted)}
+.wa-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.phone{font-variant-numeric:tabular-nums;user-select:all;color:var(--muted)}
+.form{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.form fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.form legend,.form label.lbl{font-size:12.5px;font-weight:600;color:var(--muted);padding:0;margin-bottom:6px}
+.radios{display:flex;flex-wrap:wrap;gap:6px}
+.radios label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);border-radius:8px;padding:6px 11px;cursor:pointer}
+.radios label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.radios input{accent-color:var(--accent);margin:0}
+textarea{width:100%;min-height:68px;resize:vertical;border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;background:var(--surface)}
+.hint{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.task{border:1px solid var(--accent);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--accent-soft)}
+.task .t-title{font-weight:700}
+.task p{margin:0;font-size:13px;color:var(--muted)}
+.task .actions{display:flex;flex-direction:column;gap:8px}
+.done{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface-2)}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;border-left:2px solid var(--line);padding-left:14px}
+.timeline li{position:relative;font-size:13px}
+.timeline li::before{content:"";position:absolute;left:-19px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+.timeline time{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.timeline .obs{display:block;color:var(--muted);margin-top:2px;font-style:italic}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:500;z-index:40;max-width:calc(100vw - 32px);box-shadow:var(--shadow)}
+
+/* Telas estreitas */
+@media (max-width: 900px){
+  .cols{display:none}
+  .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"aluno cor" "motivos motivos" "prazo status";gap:8px 12px;padding:12px 14px}
+  .row .c-cor{grid-area:cor;justify-self:end}
+  .row .c-aluno{grid-area:aluno}
+  .row .c-motivos{grid-area:motivos}
+  .row .c-prazo{grid-area:prazo}
+  .row .c-status{grid-area:status;justify-self:end}
+  .counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">MevBrasil · CX</div>
+      <h1>Fila de engajamento</h1>
+    </div>
+    <div class="who">
+      <span id="today-label"></span>
+      <span class="avatar" aria-hidden="true">C</span>
+      <span><strong>Carol</strong> · líder de turma</span>
+    </div>
+  </header>
+
+  <div class="proto">Protótipo com dados fictícios. As ações ficam só na memória desta página: recarregar volta ao exemplo. A data de hoje está fixa em 16/11/2026.</div>
+
+  <div class="filters">
+    <label class="field"><span>Líder</span>
+      <select id="f-lider">
+        <option value="Carol">Carol (você)</option>
+        <option value="Jéssica">Jéssica</option>
+        <option value="Tamires">Tamires</option>
+        <option value="todas">Todas</option>
+      </select>
+    </label>
+    <div class="field"><span id="f-cor-lbl">Cor</span>
+      <div class="seg" role="group" aria-labelledby="f-cor-lbl" id="f-cor">
+        <button type="button" data-cor="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-cor="vermelho" aria-pressed="false"><i class="dot vermelho"></i>Vermelho</button>
+        <button type="button" data-cor="amarelo" aria-pressed="false"><i class="dot amarelo"></i>Amarelo</button>
+        <button type="button" data-cor="verde" aria-pressed="false"><i class="dot verde"></i>Verde</button>
+      </div>
+    </div>
+    <label class="field"><span>Status</span>
+      <select id="f-status">
+        <option value="ativos">Aberto e contatado</option>
+        <option value="Aberto">Aberto</option>
+        <option value="Contatado">Contatado</option>
+        <option value="Fechado">Fechado</option>
+        <option value="todos">Todos</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="counters" id="counters" aria-label="Tickets abertos a contatar"></div>
+
+  <div class="listbar">
+    <div class="meta" id="list-meta"></div>
+    <div id="active-chips"></div>
+  </div>
+
+  <div class="list" role="list" aria-label="Tickets">
+    <div class="cols" aria-hidden="true"><span>Cor</span><span>Aluno</span><span>Motivos</span><span>Prazo</span><span>Status</span></div>
+    <div id="rows"></div>
+  </div>
+
+  <div class="foot">
+    <span>Vermelho: contato no mesmo dia útil · Amarelo: até 2 dias úteis · Verde: até a véspera do evento. O prazo vale até o contato registrado.</span>
+    <button type="button" class="linkbtn" id="reset">Restaurar dados de exemplo</button>
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="panel" id="panel" hidden aria-labelledby="p-title" role="dialog" aria-modal="true"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Calendário (dias úteis) ---------- */
+  const TODAY = "2026-11-16";
+  const ME = "Carol";
+  const HOLIDAYS = new Set(["2026-11-02","2026-11-20","2026-12-25","2027-01-01"]);
+  const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
+  const WDL = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+  const MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+
+  const toDate = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y,m-1,d)); };
+  const iso = dt => dt.toISOString().slice(0,10);
+  const addDays = (s,n) => { const x = toDate(s); x.setUTCDate(x.getUTCDate()+n); return iso(x); };
+  const isBiz = s => { const w = toDate(s).getUTCDay(); return w !== 0 && w !== 6 && !HOLIDAYS.has(s); };
+  function addBiz(s,n){ let x = s; while(!isBiz(x)) x = addDays(x,1); for(let i=0;i<n;i++){ x = addDays(x,1); while(!isBiz(x)) x = addDays(x,1); } return x; }
+  function prevBiz(s){ let x = addDays(s,-1); while(!isBiz(x)) x = addDays(x,-1); return x; }
+  function bizBetween(a,b){ let n = 0, x = a; while(x < b){ x = addDays(x,1); if(isBiz(x)) n++; } return n; }
+  const dm = s => { const x = toDate(s); return String(x.getUTCDate()).padStart(2,"0")+"/"+String(x.getUTCMonth()+1).padStart(2,"0"); };
+  const wdm = s => WD[toDate(s).getUTCDay()]+", "+dm(s);
+  const calDiff = (a,b) => Math.round((toDate(b)-toDate(a))/864e5);
+  const rel = s => s === TODAY ? "hoje" : s === addDays(TODAY,1) ? "amanhã" : wdm(s);
+  const dias = n => n + (n === 1 ? " dia" : " dias");
+  const diasUteis = n => n + (n === 1 ? " dia útil" : " dias úteis");
+
+  /* ---------- Regras ---------- */
+  const COLORS = {
+    vermelho:{rank:0,label:"Vermelho",rule:"contato no mesmo dia útil"},
+    amarelo:{rank:1,label:"Amarelo",rule:"contato em até 2 dias úteis"},
+    verde:{rank:2,label:"Verde",rule:"contato até a véspera do evento"}
+  };
+  const REASON_COLOR = {
+    "Risco de entrada":"vermelho",
+    "Onboarding não concluído em 7 dias":"vermelho",
+    "Falta no onboarding":"vermelho",
+    "30 dias sem atividade":"vermelho",
+    "2+ sinais amarelos":"vermelho",
+    "14 dias sem atividade":"amarelo",
+    "Faltou à mentoria":"amarelo",
+    "Entrega não feita":"amarelo",
+    "Mentoria em 3 dias com conteúdo pendente":"verde",
+    "Entrega em 3 dias com conteúdo pendente":"verde"
+  };
+  const TURMAS = { CLI81:"Carol", CHA19:"Carol", CLI82:"Jéssica", FLO08:"Tamires" };
+
+  /* ---------- Dados fictícios ---------- */
+  const SEED = [
+    {id:1, aluno:"Mariana Lopes Duarte", turma:"CLI81", tel:"5511900000101", email:"mariana.duarte@exemplo.com", ultimoAcesso:"2026-11-11", progresso:4, aberto:"2026-11-16", status:"Aberto",
+      sinais:[{m:"Falta no onboarding", d:"Não entrou no encontro de onboarding de sexta, 13/11, e não justificou a falta."}]},
+    {id:2, aluno:"Rafael Teixeira Moura", turma:"CHA19", tel:"5511900000102", email:"rafael.moura@exemplo.com", ultimoAcesso:"2026-10-14", progresso:38, aberto:"2026-11-13", status:"Aberto",
+      sinais:[{m:"30 dias sem atividade", d:"Último acesso à plataforma em 14/10, há 33 dias."}]},
+    {id:3, aluno:"Beatriz Nogueira Sales", turma:"CLI81", tel:"5511900000103", email:"beatriz.sales@exemplo.com", ultimoAcesso:"2026-11-08", progresso:27, aberto:"2026-11-16", status:"Aberto",
+      sinais:[{m:"Faltou à mentoria", d:"Não participou da mentoria ao vivo de quinta, 12/11."},{m:"Entrega não feita", d:"Não enviou a entrega do módulo 2, que venceu em 13/11."}]},
+    {id:4, aluno:"Lucas Ferreira Prado", turma:"CHA19", tel:"5511900000104", email:"lucas.prado@exemplo.com", ultimoAcesso:"2026-10-30", progresso:51, aberto:"2026-11-13", status:"Aberto",
+      sinais:[{m:"14 dias sem atividade", d:"Último acesso à plataforma em 30/10, há 17 dias."}]},
+    {id:5, aluno:"Camila Rocha Antunes", turma:"CLI81", tel:"5511900000105", email:"camila.antunes@exemplo.com", ultimoAcesso:"2026-11-14", progresso:33, aberto:"2026-11-16", status:"Aberto",
+      evento:{tipo:"Mentoria", data:"2026-11-19"},
+      sinais:[{m:"Mentoria em 3 dias com conteúdo pendente", d:"A mentoria é na quinta, 19/11, e ainda faltam 3 aulas do módulo que ela cobre."}]},
+    {id:6, aluno:"Thiago Martins Reis", turma:"CHA19", tel:"5511900000106", email:"thiago.reis@exemplo.com", ultimoAcesso:"2026-11-10", progresso:44, aberto:"2026-11-12", status:"Contatado",
+      sinais:[{m:"Faltou à mentoria", d:"Não participou da mentoria ao vivo de quarta, 11/11."}],
+      contato:{em:"2026-11-12", canal:"WhatsApp", obs:"Viajou a trabalho. Disse que vai assistir à gravação até o fim de semana.", por:"Carol"}},
+    {id:7, aluno:"Fernanda Alves Couto", turma:"CLI82", tel:"5511900000107", email:"fernanda.couto@exemplo.com", ultimoAcesso:"2026-11-06", progresso:2, aberto:"2026-11-16", status:"Aberto",
+      sinais:[{m:"Onboarding não concluído em 7 dias", d:"Começou o onboarding em 09/11 e, 7 dias depois, ainda não concluiu."}]},
+    {id:8, aluno:"Gustavo Ribeiro Lima", turma:"CLI82", tel:"5511900000108", email:"gustavo.lima@exemplo.com", ultimoAcesso:"2026-11-05", progresso:29, aberto:"2026-11-10", status:"Aberto",
+      sinais:[{m:"Entrega não feita", d:"Não enviou a entrega do módulo 1, que venceu em 09/11."}]},
+    {id:9, aluno:"Paula Cardoso Mendes", turma:"CLI82", tel:"5511900000109", email:"paula.mendes@exemplo.com", ultimoAcesso:"2026-11-15", progresso:40, aberto:"2026-11-16", status:"Aberto",
+      evento:{tipo:"Entrega", data:"2026-11-19"},
+      sinais:[{m:"Entrega em 3 dias com conteúdo pendente", d:"A entrega do módulo 3 vence na quinta, 19/11, e ainda faltam 2 aulas para fazê-la."}]},
+    {id:10, aluno:"Henrique Souza Batista", turma:"CLI82", tel:"5511900000110", email:"henrique.batista@exemplo.com", ultimoAcesso:"2026-11-13", progresso:9, aberto:"2026-11-11", status:"Fechado",
+      sinais:[{m:"Risco de entrada", d:"Foi sinalizado como risco de entrada na turma em 11/11."}],
+      contato:{em:"2026-11-11", canal:"Ligação", obs:"Estava com dúvida sobre o acesso à plataforma. Enviei o passo a passo.", por:"Jéssica"},
+      fechado:{em:"2026-11-13", motivo:"Aluno respondeu ou voltou a estudar", por:"Jéssica"}},
+    {id:11, aluno:"Juliana Pires Vasconcelos", turma:"FLO08", tel:"5511900000111", email:"juliana.vasconcelos@exemplo.com", ultimoAcesso:"2026-11-02", progresso:15, aberto:"2026-11-16", status:"Aberto",
+      sinais:[{m:"Risco de entrada", d:"Foi sinalizada como risco de entrada na turma em 16/11."},{m:"14 dias sem atividade", d:"Último acesso à plataforma em 02/11, há 14 dias."}]},
+    {id:12, aluno:"Diego Almeida Freitas", turma:"FLO08", tel:"5511900000112", email:"diego.freitas@exemplo.com", ultimoAcesso:"2026-11-02", progresso:22, aberto:"2026-11-16", status:"Aberto",
+      sinais:[{m:"14 dias sem atividade", d:"Último acesso à plataforma em 02/11, há 14 dias."}]}
+  ];
+
+  /* Um ticket por aluno: cor mais alta entre os motivos; 2+ amarelos viram vermelho. */
+  function derive(t){
+    const sinais = t.sinais.slice();
+    const amarelos = sinais.filter(s => REASON_COLOR[s.m] === "amarelo");
+    if(amarelos.length >= 2 && !sinais.some(s => s.m === "2+ sinais amarelos")){
+      sinais.push({m:"2+ sinais amarelos", d:"Tem "+amarelos.length+" sinais amarelos ao mesmo tempo ("+amarelos.map(a => a.m.toLowerCase()).join(" e ")+"), o que sobe o ticket para vermelho."});
+    }
+    const rank = s => COLORS[REASON_COLOR[s.m]].rank;
+    sinais.sort((a,b) => rank(a) - rank(b));
+    const cor = REASON_COLOR[sinais[0].m];
+    let prazo;
+    if(cor === "vermelho") prazo = addBiz(t.aberto,0);
+    else if(cor === "amarelo") prazo = addBiz(t.aberto,2);
+    else prazo = prevBiz(t.evento.data);
+    const atraso = t.status === "Aberto" && prazo < TODAY ? bizBetween(prazo,TODAY) : 0;
+    const contatoAtraso = t.contato && t.contato.em > prazo ? bizBetween(prazo,t.contato.em) : 0;
+    const conferir = t.contato ? addBiz(t.contato.em,2) : null;
+    return Object.assign({}, t, {sinais, cor, prazo, atraso, contatoAtraso, conferir, lider:TURMAS[t.turma]});
+  }
+
+  /* ---------- Estado ---------- */
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const state = { tickets: clone(SEED), lider:"Carol", cor:"todas", status:"ativos", soAtrasados:false, sel:null };
+  let lastFocus = null;
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const all = () => state.tickets.map(derive);
+  const byLider = list => state.lider === "todas" ? list : list.filter(t => t.lider === state.lider);
+  const STATUS_RANK = {Aberto:0, Contatado:1, Fechado:2};
+  const sortKey = t => t.status === "Aberto" ? t.prazo : t.status === "Contatado" ? t.conferir : t.fechado.em;
+
+  function visible(){
+    let list = byLider(all());
+    if(state.cor !== "todas") list = list.filter(t => t.cor === state.cor);
+    if(state.status === "ativos") list = list.filter(t => t.status !== "Fechado");
+    else if(state.status !== "todos") list = list.filter(t => t.status === state.status);
+    if(state.soAtrasados) list = list.filter(t => t.atraso > 0);
+    return list.sort((a,b) =>
+      COLORS[a.cor].rank - COLORS[b.cor].rank ||
+      STATUS_RANK[a.status] - STATUS_RANK[b.status] ||
+      (sortKey(a) < sortKey(b) ? -1 : sortKey(a) > sortKey(b) ? 1 : 0) ||
+      a.aluno.localeCompare(b.aluno));
+  }
+
+  /* ---------- Render: contadores e lista ---------- */
+  function renderCounters(){
+    const abertos = byLider(all()).filter(t => t.status === "Aberto");
+    const n = c => abertos.filter(t => t.cor === c).length;
+    const late = abertos.filter(t => t.atraso > 0).length;
+    const card = (key, dot, label, num, sub, pressed) =>
+      `<button type="button" class="counter ${key === "late" ? "late" : ""}" data-counter="${key}" aria-pressed="${pressed}">
+        <span class="lbl">${dot}${label}</span><span class="num">${num}</span><span class="sub">${sub}</span></button>`;
+    $("#counters").innerHTML =
+      card("vermelho",'<i class="dot vermelho"></i>',"Vermelhos",n("vermelho"),"contato hoje", state.cor === "vermelho" && !state.soAtrasados) +
+      card("amarelo",'<i class="dot amarelo"></i>',"Amarelos",n("amarelo"),"até 2 dias úteis", state.cor === "amarelo" && !state.soAtrasados) +
+      card("verde",'<i class="dot verde"></i>',"Verdes",n("verde"),"até a véspera do evento", state.cor === "verde" && !state.soAtrasados) +
+      card("late",'<i class="late-icon"></i>',"Atrasados",late,"prazo vencido sem contato", state.soAtrasados);
+  }
+
+  function dueCell(t){
+    if(t.status === "Aberto"){
+      if(t.atraso > 0) return `<span class="due late"><b>atrasado há ${dias(t.atraso)}</b><small>prazo era ${wdm(t.prazo)}</small></span>`;
+      return `<span class="due"><b>${rel(t.prazo)}</b><small>${t.prazo === TODAY ? "até o fim do dia" : "contato até " + wdm(t.prazo)}</small></span>`;
+    }
+    if(t.status === "Contatado"){
+      const quando = t.conferir < TODAY ? "desde " + dm(t.conferir) : rel(t.conferir);
+      return `<span class="due"><b>conferir resposta ${quando}</b><small>contatado em ${dm(t.contato.em)}</small></span>`;
+    }
+    return `<span class="due"><small>fechado em ${dm(t.fechado.em)}</small></span>`;
+  }
+  const statusChip = t => t.status === "Aberto" ? '<span class="st aberto">Aberto</span>'
+    : t.status === "Contatado" ? '<span class="st contatado">Contatado</span>'
+    : '<span class="st fechado">Fechado</span>';
+
+  function renderList(){
+    const list = visible();
+    const rows = list.map(t => `
+      <div class="row ${t.id === state.sel ? "sel" : ""} ${t.status === "Fechado" ? "closed" : ""}" role="listitem" tabindex="0" data-id="${t.id}" aria-label="${esc(t.aluno)}, ${COLORS[t.cor].label}, ${t.status}">
+        <span class="c-cor seal ${t.cor}">${COLORS[t.cor].label}</span>
+        <span class="c-aluno who-cell"><strong>${esc(t.aluno)}</strong><small>${t.turma}${state.lider === "todas" ? " · " + t.lider : ""}</small></span>
+        <span class="c-motivos reasons">${t.sinais.map(s => `<span class="reason" title="${esc(s.m)}"><i class="dot ${REASON_COLOR[s.m]}"></i>${esc(s.m)}</span>`).join("")}</span>
+        <span class="c-prazo">${dueCell(t)}</span>
+        <span class="c-status">${statusChip(t)}</span>
+      </div>`).join("");
+    $("#rows").innerHTML = rows || `<div class="empty"><span>Nenhum ticket com esses filtros.</span><button type="button" class="btn secondary" id="clear">Limpar filtros de cor e status</button></div>`;
+    const quem = state.lider === "todas" ? "todas as líderes" : state.lider;
+    $("#list-meta").textContent = `${list.length} ${list.length === 1 ? "ticket" : "tickets"} de ${quem} · ordenados por cor e prazo`;
+    $("#active-chips").innerHTML = state.soAtrasados ? `<span class="chip-filter">Só atrasados <button type="button" id="clear-late" aria-label="Remover filtro de atrasados">×</button></span>` : "";
+  }
+
+  function syncControls(){
+    $("#f-lider").value = state.lider;
+    $("#f-status").value = state.status;
+    document.querySelectorAll("#f-cor button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cor === state.cor)));
+  }
+
+  /* ---------- Render: painel ---------- */
+  const fmtPhone = p => "+" + p.slice(0,2) + " " + p.slice(2,4) + " " + p.slice(4,9) + "-" + p.slice(9);
+
+  function deadlineBox(t){
+    const regra = `${COLORS[t.cor].label}: ${COLORS[t.cor].rule}${t.cor === "verde" ? " (" + t.evento.tipo.toLowerCase() + " em " + wdm(t.evento.data) + ")" : ""}.`;
+    if(t.status === "Aberto"){
+      const big = t.atraso > 0 ? `Atrasado há ${diasUteis(t.atraso)} (prazo era ${wdm(t.prazo)})`
+        : t.prazo === TODAY ? "Contatar hoje" : `Contatar até ${rel(t.prazo) === "amanhã" ? "amanhã, " + dm(t.prazo) : wdm(t.prazo)}`;
+      return `<div class="deadline ${t.atraso > 0 ? "late" : ""}"><span class="big">${big}</span><p>${regra} O prazo termina quando você registra o contato, mesmo que o aluno ainda não tenha respondido.</p></div>`;
+    }
+    const noPrazo = t.contatoAtraso > 0 ? `fora do prazo, ${diasUteis(t.contatoAtraso)} depois` : "dentro do prazo";
+    return `<div class="deadline"><span class="big">Contato feito em ${wdm(t.contato.em)}</span><p>${regra} Prazo era ${wdm(t.prazo)}: contato ${noPrazo}.</p></div>`;
+  }
+
+  function actionBox(t){
+    if(t.status === "Aberto"){
+      return `<form class="form" id="contact-form" novalidate>
+        <fieldset><legend>Canal</legend>
+          <div class="radios">
+            <label><input type="radio" name="canal" id="canal-wa" value="WhatsApp" checked> WhatsApp</label>
+            <label><input type="radio" name="canal" id="canal-lig" value="Ligação"> Ligação</label>
+            <label><input type="radio" name="canal" id="canal-outro" value="Outro"> Outro</label>
+          </div>
+        </fieldset>
+        <div><label class="lbl" for="obs">Observação curta</label>
+          <textarea id="obs" maxlength="140" placeholder="Ex.: mandei mensagem perguntando como está a rotina de estudos"></textarea>
+          <div class="hint"><span>Opcional. Fica no histórico do ticket.</span><span id="obs-count">0/140</span></div>
+        </div>
+        <button type="submit" class="btn primary">Registrar contato</button>
+      </form>`;
+    }
+    if(t.status === "Contatado"){
+      const quando = t.conferir < TODAY ? `venceu em ${wdm(t.conferir)}` : t.conferir === TODAY ? "vence hoje" : `até ${wdm(t.conferir)}`;
+      return `<div class="task">
+        <div><div class="t-title">Conferir resposta em 2 dias</div><p>Acompanhamento · ${quando}</p></div>
+        <div class="actions">
+          <button type="button" class="btn primary" data-close="respondeu">Aluno respondeu ou voltou a estudar</button>
+          <button type="button" class="btn secondary" data-close="extra">Mandei mais uma mensagem</button>
+        </div>
+        <p>Os dois botões fecham o ticket. A mensagem extra só pode ser registrada uma vez.</p>
+      </div>`;
+    }
+    return `<div class="done"><b>Fechado em ${wdm(t.fechado.em)}</b> por ${esc(t.fechado.por)}: ${esc(t.fechado.motivo.toLowerCase())}.</div>`;
+  }
+
+  function timeline(t){
+    const items = [`<li><time>${dm(t.aberto)}</time>Ticket aberto como ${COLORS[t.cor].label.toLowerCase()}, prazo ${wdm(t.prazo)}</li>`];
+    if(t.contato){
+      items.push(`<li><time>${dm(t.contato.em)}</time>Contato por ${esc(t.contato.canal)} · ${esc(t.contato.por)}${t.contato.obs ? `<span class="obs">“${esc(t.contato.obs)}”</span>` : ""}</li>`);
+      items.push(`<li><time>${dm(t.contato.em)}</time>Tarefa criada: conferir resposta em 2 dias (até ${wdm(t.conferir)})</li>`);
+    }
+    if(t.fechado) items.push(`<li><time>${dm(t.fechado.em)}</time>Fechado · ${esc(t.fechado.motivo)} · ${esc(t.fechado.por)}</li>`);
+    return `<ol class="timeline">${items.join("")}</ol>`;
+  }
+
+  function renderPanel(){
+    const panel = $("#panel"), back = $("#backdrop");
+    const t = state.sel != null ? all().find(x => x.id === state.sel) : null;
+    if(!t){ panel.hidden = true; back.hidden = true; return; }
+    const keepObs = $("#obs") ? $("#obs").value : "";
+    panel.innerHTML = `
+      <div class="p-head">
+        <div><h2 id="p-title">${esc(t.aluno)}</h2>
+          <div class="tags"><span class="seal ${t.cor}">${COLORS[t.cor].label}</span>${statusChip(t)}<span style="color:var(--muted);font-size:12.5px">${t.turma} · ${t.lider}</span></div>
+        </div>
+        <button type="button" class="close" id="p-close" aria-label="Fechar painel">×</button>
+      </div>
+      <div class="p-body">
+        ${deadlineBox(t)}
+        <section class="sec"><h3>Por que este aluno está na fila</h3>
+          <ul class="why">${t.sinais.map(s => `<li><i class="dot ${REASON_COLOR[s.m]}"></i><b>${esc(s.m)}</b><p>${esc(s.d)}</p></li>`).join("")}</ul>
+        </section>
+        <section class="sec"><h3>Contato</h3>
+          <div class="wa-box">
+            <a class="btn wa" href="https://wa.me/${t.tel}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+            <span class="phone" id="phone">${fmtPhone(t.tel)}</span>
+            <button type="button" class="btn ghost" id="copy-phone">Copiar</button>
+          </div>
+        </section>
+        <section class="sec"><h3>${t.status === "Aberto" ? "Registrar contato" : t.status === "Contatado" ? "Acompanhamento" : "Resultado"}</h3>${actionBox(t)}</section>
+        <section class="sec"><h3>Dados do aluno</h3>
+          <dl class="dl">
+            <dt>Turma</dt><dd>${t.turma}</dd>
+            <dt>Líder</dt><dd>${t.lider}</dd>
+            <dt>Telefone</dt><dd>${fmtPhone(t.tel)}</dd>
+            <dt>E-mail</dt><dd>${esc(t.email)}</dd>
+            <dt>Último acesso</dt><dd>${dm(t.ultimoAcesso)} (há ${dias(calDiff(t.ultimoAcesso,TODAY))})</dd>
+            <dt>Progresso</dt><dd class="progress"><span class="bar"><i style="width:${t.progresso}%"></i></span>${t.progresso}% do conteúdo</dd>
+          </dl>
+        </section>
+        <section class="sec"><h3>Histórico</h3>${timeline(t)}</section>
+      </div>`;
+    if($("#obs") && keepObs){ $("#obs").value = keepObs; $("#obs-count").textContent = keepObs.length + "/140"; }
+    panel.hidden = false; back.hidden = false;
+  }
+
+  function render(){ syncControls(); renderCounters(); renderList(); renderPanel(); }
+
+  /* ---------- Ações ---------- */
+  let toastTimer;
+  function toast(msg){
+    const el = $("#toast"); el.textContent = msg; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 3800);
+  }
+  const raw = id => state.tickets.find(t => t.id === id);
+
+  function openTicket(id, from){
+    lastFocus = from || document.activeElement;
+    state.sel = id; render();
+    const c = $("#p-close"); if(c) c.focus();
+  }
+  function closePanel(){
+    state.sel = null; render();
+    if(lastFocus && document.contains(lastFocus)) lastFocus.focus();
+    else { const r = document.querySelector(".row"); if(r) r.focus(); }
+  }
+
+  function registrar(form){
+    const t = raw(state.sel);
+    const canal = form.querySelector('input[name="canal"]:checked').value;
+    const obs = $("#obs").value.trim();
+    $("#obs").value = "";
+    t.status = "Contatado";
+    t.contato = {em:TODAY, canal, obs, por:ME};
+    render();
+    toast(`Contato registrado. Conferir resposta até ${wdm(addBiz(TODAY,2))}.`);
+  }
+  function fechar(tipo){
+    const t = raw(state.sel);
+    if(tipo === "extra" && t.mensagemExtra) return;
+    if(tipo === "extra") t.mensagemExtra = {em:TODAY, por:ME};
+    t.status = "Fechado";
+    t.fechado = {em:TODAY, por:ME, motivo: tipo === "extra" ? "Mais uma mensagem enviada" : "Aluno respondeu ou voltou a estudar"};
+    render();
+    toast(`Ticket de ${t.aluno.split(" ")[0]} fechado.`);
+  }
+
+  /* ---------- Eventos ---------- */
+  $("#f-lider").addEventListener("change", e => { state.lider = e.target.value; render(); });
+  $("#f-status").addEventListener("change", e => { state.status = e.target.value; render(); });
+  $("#f-cor").addEventListener("click", e => {
+    const b = e.target.closest("button[data-cor]"); if(!b) return;
+    state.cor = b.dataset.cor; render();
+  });
+  $("#counters").addEventListener("click", e => {
+    const b = e.target.closest("[data-counter]"); if(!b) return;
+    const k = b.dataset.counter;
+    if(k === "late"){ state.soAtrasados = !state.soAtrasados; if(state.soAtrasados){ state.cor = "todas"; state.status = "Aberto"; } }
+    else { state.soAtrasados = false; state.cor = state.cor === k ? "todas" : k; }
+    render();
+  });
+  $("#rows").addEventListener("click", e => {
+    if(e.target.closest("#clear")){ state.cor = "todas"; state.status = "ativos"; state.soAtrasados = false; render(); return; }
+    const r = e.target.closest(".row"); if(r) openTicket(Number(r.dataset.id), r);
+  });
+  $("#rows").addEventListener("keydown", e => {
+    const r = e.target.closest(".row");
+    if(r && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); openTicket(Number(r.dataset.id), r); }
+  });
+  $("#active-chips").addEventListener("click", e => { if(e.target.closest("#clear-late")){ state.soAtrasados = false; render(); } });
+  $("#backdrop").addEventListener("click", closePanel);
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && state.sel != null) closePanel(); });
+  $("#panel").addEventListener("click", e => {
+    if(e.target.closest("#p-close")) return closePanel();
+    const c = e.target.closest("[data-close]"); if(c) return fechar(c.dataset.close);
+    if(e.target.closest("#copy-phone")){
+      const text = $("#phone").textContent;
+      const pick = () => { const rg = document.createRange(); rg.selectNodeContents($("#phone")); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); toast("Número selecionado. Use Cmd+C para copiar."); };
+      try { navigator.clipboard.writeText(text).then(() => toast("Número copiado."), pick); } catch(err){ pick(); }
+    }
+  });
+  $("#panel").addEventListener("submit", e => { if(e.target.id === "contact-form"){ e.preventDefault(); registrar(e.target); } });
+  $("#panel").addEventListener("input", e => { if(e.target.id === "obs") $("#obs-count").textContent = e.target.value.length + "/140"; });
+  $("#reset").addEventListener("click", () => {
+    state.tickets = clone(SEED); state.sel = null; state.lider = "Carol"; state.cor = "todas"; state.status = "ativos"; state.soAtrasados = false;
+    render(); toast("Dados de exemplo restaurados.");
+  });
+
+  const td = toDate(TODAY);
+  $("#today-label").textContent = WDL[td.getUTCDay()].replace(/^./, c => c.toUpperCase()) + ", " + td.getUTCDate() + " de " + MES[td.getUTCMonth()] + " de " + td.getUTCFullYear();
+  render();
+})();
+</script>

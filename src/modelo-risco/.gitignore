@@ -1,0 +1,6 @@
+# dados de aluno: nunca no repositorio
+extracao*.json
+extr_*.json
+pagina*.json
+carga*.sql
+*.parquet

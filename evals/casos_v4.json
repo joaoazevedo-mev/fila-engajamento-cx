@@ -1,0 +1,1186 @@
+{
+ "_sobre": "Casos do eval v4: os mesmos de casos_v3.json que geram rascunho, como fatos estruturados (entrada do planejador, src/n8n/rascunho/planejador.js). Só códigos, sem nome, e-mail nem telefone. plano_esperado: tipo do pedido, se tem complemento e as datas que podem ser citadas; é o teste do planejador. D1 e R2 ficam fora (não geram rascunho).",
+ "casos": [
+  {
+   "codigo": "A1",
+   "turma": "NCL67",
+   "cor": "Vermelho",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "inativo_14d",
+     "falta_mentoria"
+    ],
+    "ultima_atividade": "2026-10-27",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "faltou"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "2": "sem_visualizacao",
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "1": "poucas",
+     "2": "maior_parte",
+     "3": "poucas"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "barreiras": "segurança clínica, atrair pacientes particulares, transição profissional",
+     "apoio_desejado": "orientação inicial para estruturar a clínica"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": true,
+    "datas": [
+     "05/11",
+     "17/11"
+    ]
+   }
+  },
+  {
+   "codigo": "A2",
+   "turma": "NCL67",
+   "cor": "Vermelho",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "inativo_14d",
+     "falta_mentoria"
+    ],
+    "ultima_atividade": "2026-10-28",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "faltou"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "2": "sem_visualizacao",
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "1": "nenhuma",
+     "2": "nenhuma",
+     "3": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "principal_barreira": "atrair pacientes particulares",
+     "objetivo_clinico": "transformar consultas pontuais em acompanhamento longitudinal (metas, retornos, adesão)"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "acolher",
+    "complemento": false,
+    "datas": []
+   }
+  },
+  {
+   "codigo": "A3",
+   "turma": "NCL67",
+   "cor": "Amarelo",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "ultima_atividade": "2026-11-09",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "presente"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "2": "metade",
+     "3": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "barreiras": "atrair pacientes, precificação e vendas, organização do consultório",
+     "objetivo_clinico": "mais adesão e resultado dos pacientes"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": true,
+    "datas": [
+     "17/11"
+    ]
+   }
+  },
+  {
+   "codigo": "A4",
+   "turma": "NCL67",
+   "cor": "Amarelo",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "ultima_atividade": "2026-11-10",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-10-20",
+      "modulo": 1,
+      "tema": "Precificação e Avaliação de consulta",
+      "situacao": "gravacao_assistida"
+     },
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "faltou"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "1": "assistida",
+     "2": "sem_visualizacao",
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "2": "metade",
+     "3": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "barreiras": "estruturar planos, atrair pacientes, comunicar valor",
+     "apoio_desejado": "entender melhor o método e precificar"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": true,
+    "datas": [
+     "05/11",
+     "17/11"
+    ]
+   }
+  },
+  {
+   "codigo": "D2",
+   "turma": "NCL67",
+   "cor": "Amarelo",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "ultima_atividade": "2026-11-18",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "presente"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "2": "completo",
+     "3": "poucas"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "barreiras": "não sabe montar planos de acompanhamento, oferecer e precificar",
+     "apoio_desejado": "apoio na construção do plano"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": true,
+    "datas": [
+     "17/11"
+    ]
+   }
+  },
+  {
+   "codigo": "D3",
+   "turma": "NCL67",
+   "cor": "Amarelo",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "ultima_atividade": "2026-11-12",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "presente"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "1": "quase",
+     "2": "quase",
+     "3": "quase"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "principal_barreira": "falta de conhecimento técnico",
+     "apoio_desejado": "entender o método"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": false,
+    "datas": [
+     "17/11"
+    ]
+   }
+  },
+  {
+   "codigo": "D4",
+   "turma": "NCL67",
+   "cor": "Amarelo",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "ultima_atividade": "2026-11-13",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "presente"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "2": "poucas",
+     "3": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "razao_entrar": "já tem consultório de MEV e faz acompanhamento sem saber cobrar",
+     "apoio_desejado": "ajuda para estruturar e apresentar o plano"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": true,
+    "datas": [
+     "17/11"
+    ]
+   }
+  },
+  {
+   "codigo": "D5",
+   "turma": "NCL67",
+   "cor": "Vermelho (regra nova: faltas acumuladas + quase nenhuma atividade)",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "falta_mentoria",
+     "inativo_14d"
+    ],
+    "ultima_atividade": "2026-11-18",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "faltou"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "2": "sem_visualizacao",
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "1": "nenhuma",
+     "2": "nenhuma",
+     "3": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "barreiras": "organização e apoio",
+     "apoio_desejado": "não sei responder"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "acolher",
+    "complemento": false,
+    "datas": []
+   }
+  },
+  {
+   "codigo": "D6",
+   "turma": "NCL67",
+   "cor": "Amarelo",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "ultima_atividade": "2026-11-20",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-10-20",
+      "modulo": 1,
+      "tema": "Precificação e Avaliação de consulta",
+      "situacao": "gravacao_assistida"
+     },
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "faltou"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "1": "assistida",
+     "2": "sem_visualizacao",
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "2": "completo",
+     "3": "maior_parte"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "objetivo_clinico": "estruturar o consultório e o plano de acompanhamento"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": true,
+    "datas": [
+     "05/11",
+     "17/11"
+    ]
+   }
+  },
+  {
+   "codigo": "D7",
+   "turma": "NCL68",
+   "cor": "Verde (mudou: a falta de 12/11 foi compensada pela gravação)",
+   "fatos": {
+    "turma": "NCL68",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [],
+    "ultima_atividade": "2026-11-22",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-12",
+      "modulo": 1,
+      "tema": "Precificação e Avaliação de consulta",
+      "situacao": "gravacao_assistida"
+     }
+    ],
+    "gravacoes": {
+     "1": "assistida"
+    },
+    "modulos": {
+     "1": "completo",
+     "2": "poucas"
+    },
+    "proxima_mentoria": {
+     "data": "2026-11-24",
+     "modulo": 2,
+     "tema": "Como avaliar"
+    },
+    "perfil": {
+     "barreiras": "falta de tempo, estruturar planos, organização",
+     "apoio_desejado": "estruturação do plano e ferramentas"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "preventivo",
+    "complemento": false,
+    "datas": [
+     "24/11"
+    ]
+   }
+  },
+  {
+   "codigo": "D8",
+   "turma": "NCL67",
+   "cor": "Amarelo",
+   "fatos": {
+    "turma": "NCL67",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "ultima_atividade": "2026-11-16",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-05",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "presente"
+     },
+     {
+      "data": "2026-11-17",
+      "modulo": 3,
+      "tema": "Como prescrever",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "3": "sem_visualizacao"
+    },
+    "modulos": {
+     "2": "quase",
+     "3": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-03",
+     "modulo": 4,
+     "tema": "Como acompanhar"
+    },
+    "perfil": {
+     "razao_entrar": "consulta de 15 minutos por atender convênio",
+     "objetivo_clinico": "melhorar a consulta e se diferenciar"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": true,
+    "datas": [
+     "17/11"
+    ]
+   }
+  },
+  {
+   "codigo": "E1",
+   "turma": "NCL68",
+   "cor": "Verde",
+   "fatos": {
+    "turma": "NCL68",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [],
+    "ultima_atividade": "2026-11-18",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-12",
+      "modulo": 1,
+      "tema": "Precificação e Avaliação de consulta",
+      "situacao": "presente"
+     }
+    ],
+    "gravacoes": {},
+    "modulos": {
+     "1": "completo",
+     "2": "poucas"
+    },
+    "proxima_mentoria": {
+     "data": "2026-11-24",
+     "modulo": 2,
+     "tema": "Como avaliar"
+    },
+    "perfil": {
+     "principal_barreira": "manter constância nos estudos",
+     "objetivo_clinico": "precificar e vender o acompanhamento"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "preventivo",
+    "complemento": false,
+    "datas": [
+     "24/11"
+    ]
+   }
+  },
+  {
+   "codigo": "E2",
+   "turma": "NCL68",
+   "cor": "Verde",
+   "fatos": {
+    "turma": "NCL68",
+    "hoje": "2026-11-23",
+    "inicio_turma": null,
+    "motivos": [],
+    "ultima_atividade": "2026-11-18",
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-12",
+      "modulo": 1,
+      "tema": "Precificação e Avaliação de consulta",
+      "situacao": "presente"
+     }
+    ],
+    "gravacoes": {},
+    "modulos": {
+     "1": "completo",
+     "2": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-11-24",
+     "modulo": 2,
+     "tema": "Como avaliar"
+    },
+    "perfil": {
+     "principal_barreira": "precificação e estruturação do plano",
+     "apoio_desejado": "montagem do plano e ferramentas"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "preventivo",
+    "complemento": false,
+    "datas": [
+     "24/11"
+    ]
+   }
+  },
+  {
+   "codigo": "R1",
+   "turma": "NCL71",
+   "cor": "Vermelho",
+   "fatos": {
+    "turma": "NCL71",
+    "hoje": "2026-11-23",
+    "inicio_turma": "2027-01-18",
+    "motivos": [
+     "risco_entrada"
+    ],
+    "ultima_atividade": "2026-11-19",
+    "onboarding_concluido": false,
+    "mentorias": [],
+    "gravacoes": {},
+    "modulos": {},
+    "proxima_mentoria": null,
+    "perfil": null
+   },
+   "plano_esperado": {
+    "tipo": "onboarding",
+    "complemento": false,
+    "datas": []
+   }
+  },
+  {
+   "codigo": "R3",
+   "turma": "NCL69",
+   "cor": "Vermelho",
+   "fatos": {
+    "turma": "NCL69",
+    "hoje": "2026-11-23",
+    "inicio_turma": "2026-11-30",
+    "motivos": [
+     "onboarding_travado",
+     "risco_entrada"
+    ],
+    "ultima_atividade": null,
+    "onboarding_concluido": false,
+    "mentorias": [],
+    "gravacoes": {},
+    "modulos": {},
+    "proxima_mentoria": null,
+    "perfil": null
+   },
+   "plano_esperado": {
+    "tipo": "onboarding",
+    "complemento": false,
+    "datas": []
+   }
+  },
+  {
+   "codigo": "R4",
+   "turma": "NCL 27-03-15",
+   "cor": "Vermelho",
+   "fatos": {
+    "turma": "NCL 27-03-15",
+    "hoje": "2026-11-23",
+    "inicio_turma": "2027-03-15",
+    "motivos": [
+     "risco_entrada"
+    ],
+    "ultima_atividade": "2026-11-19",
+    "onboarding_concluido": true,
+    "mentorias": [],
+    "gravacoes": {},
+    "modulos": {
+     "1": "nenhuma"
+    },
+    "proxima_mentoria": null,
+    "perfil": {
+     "objetivo_clinico": "montar plano de acompanhamento e precificar",
+     "razao_entrar": "ainda não pratica MEV"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "espera",
+    "complemento": false,
+    "datas": [
+     "15/03/2027"
+    ]
+   }
+  },
+  {
+   "codigo": "O1",
+   "turma": "NCL69",
+   "cor": "Vermelho",
+   "fatos": {
+    "turma": "NCL69",
+    "hoje": "2026-12-03",
+    "inicio_turma": "2026-11-30",
+    "motivos": [
+     "onboarding_travado",
+     "risco_entrada"
+    ],
+    "ultima_atividade": "2026-11-20",
+    "onboarding_concluido": false,
+    "mentorias": [
+     {
+      "data": "2026-11-30",
+      "modulo": 0,
+      "tema": "Abertura",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "0": "sem_visualizacao"
+    },
+    "modulos": {
+     "1": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-15",
+     "modulo": 1,
+     "tema": "Precificação e Avaliação de consulta"
+    },
+    "perfil": {
+     "razao_entrar": "ter mais segurança para atender no consultório",
+     "principal_barreira": "pouco tempo livre entre os turnos",
+     "apoio_desejado": "um passo a passo para começar",
+     "objetivo_clinico": "atender mais no consultório"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "onboarding",
+    "complemento": true,
+    "datas": [
+     "30/11"
+    ]
+   }
+  },
+  {
+   "codigo": "O2",
+   "turma": "NCL69",
+   "cor": "Vermelho",
+   "fatos": {
+    "turma": "NCL69",
+    "hoje": "2026-12-03",
+    "inicio_turma": "2026-11-30",
+    "motivos": [
+     "onboarding_travado"
+    ],
+    "ultima_atividade": "2026-12-01",
+    "onboarding_concluido": false,
+    "mentorias": [
+     {
+      "data": "2026-11-30",
+      "modulo": 0,
+      "tema": "Abertura",
+      "situacao": "presente"
+     }
+    ],
+    "gravacoes": {},
+    "modulos": {
+     "1": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-15",
+     "modulo": 1,
+     "tema": "Precificação e Avaliação de consulta"
+    },
+    "perfil": null
+   },
+   "plano_esperado": {
+    "tipo": "onboarding",
+    "complemento": false,
+    "datas": []
+   }
+  },
+  {
+   "codigo": "O3",
+   "turma": "NCL69",
+   "cor": "Vermelho",
+   "fatos": {
+    "turma": "NCL69",
+    "hoje": "2026-12-03",
+    "inicio_turma": "2026-11-30",
+    "motivos": [
+     "onboarding_travado",
+     "risco_entrada"
+    ],
+    "ultima_atividade": "2026-10-10",
+    "onboarding_concluido": false,
+    "mentorias": [
+     {
+      "data": "2026-11-30",
+      "modulo": 0,
+      "tema": "Abertura",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "0": "sem_visualizacao"
+    },
+    "modulos": {
+     "1": "nenhuma"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-15",
+     "modulo": 1,
+     "tema": "Precificação e Avaliação de consulta"
+    },
+    "perfil": null
+   },
+   "plano_esperado": {
+    "tipo": "onboarding",
+    "complemento": true,
+    "datas": [
+     "30/11"
+    ]
+   }
+  },
+  {
+   "codigo": "P1",
+   "turma": "NCL68",
+   "cor": "Verde",
+   "fatos": {
+    "turma": "NCL68",
+    "hoje": "2026-12-03",
+    "inicio_turma": null,
+    "motivos": [],
+    "ultima_atividade": null,
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-18",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "presente"
+     }
+    ],
+    "gravacoes": {},
+    "modulos": {
+     "1": "completo",
+     "2": "completo",
+     "3": "poucas"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-06",
+     "modulo": 3,
+     "tema": "Como prescrever"
+    },
+    "perfil": {
+     "principal_barreira": "insegurança para montar a primeira prescrição",
+     "apoio_desejado": "exemplos práticos"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "preventivo",
+    "complemento": false,
+    "datas": [
+     "06/12"
+    ]
+   }
+  },
+  {
+   "codigo": "O4",
+   "turma": "NCL70",
+   "cor": "Vermelho",
+   "fatos": {
+    "turma": "NCL70",
+    "hoje": "2026-12-03",
+    "inicio_turma": "2026-12-05",
+    "motivos": [
+     "onboarding_travado",
+     "risco_entrada"
+    ],
+    "ultima_atividade": "2026-11-28",
+    "onboarding_concluido": false,
+    "mentorias": [],
+    "gravacoes": {},
+    "modulos": {},
+    "proxima_mentoria": {
+     "data": "2026-12-05",
+     "modulo": 0,
+     "tema": "Abertura"
+    },
+    "perfil": {
+     "principal_barreira": "organizar a rotina de estudos",
+     "apoio_desejado": "saber por onde começar"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "onboarding",
+    "complemento": false,
+    "datas": [
+     "05/12"
+    ]
+   }
+  },
+  {
+   "codigo": "O5",
+   "turma": "NCL71",
+   "cor": "Amarelo",
+   "fatos": {
+    "turma": "NCL71",
+    "hoje": "2026-12-03",
+    "inicio_turma": "2026-12-25",
+    "motivos": [
+     "onboarding_travado",
+     "risco_entrada"
+    ],
+    "ultima_atividade": "2026-11-15",
+    "onboarding_concluido": false,
+    "mentorias": [],
+    "gravacoes": {},
+    "modulos": {},
+    "proxima_mentoria": {
+     "data": "2026-12-25",
+     "modulo": 0,
+     "tema": "Abertura"
+    },
+    "perfil": null
+   },
+   "plano_esperado": {
+    "tipo": "onboarding",
+    "complemento": false,
+    "datas": []
+   }
+  },
+  {
+   "codigo": "N1",
+   "turma": "NCL69",
+   "cor": "Amarelo",
+   "origem": "ticket real de 03/12, sem dados pessoais",
+   "fatos": {
+    "turma": "NCL69",
+    "hoje": "2026-12-03",
+    "inicio_turma": "2026-11-30",
+    "ultima_atividade": null,
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-30",
+      "modulo": 0,
+      "tema": "Abertura",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "0": "sem_visualizacao"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-15",
+     "modulo": 1,
+     "tema": "Precificação e Avaliação de consulta"
+    },
+    "perfil": {
+     "principal_barreira": "falta de tempo"
+    },
+    "motivos": [
+     "falta_mentoria",
+     "risco_entrada"
+    ],
+    "modulos": {
+     "1": "maior_parte"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": false,
+    "datas": [
+     "30/11"
+    ]
+   }
+  },
+  {
+   "codigo": "N2",
+   "turma": "NCL69",
+   "cor": "Amarelo",
+   "origem": "ticket real de 03/12, sem dados pessoais",
+   "fatos": {
+    "turma": "NCL69",
+    "hoje": "2026-12-03",
+    "inicio_turma": "2026-11-30",
+    "ultima_atividade": null,
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-30",
+      "modulo": 0,
+      "tema": "Abertura",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "0": "sem_visualizacao"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-15",
+     "modulo": 1,
+     "tema": "Precificação e Avaliação de consulta"
+    },
+    "perfil": {
+     "principal_barreira": "falta de tempo"
+    },
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "modulos": {
+     "1": "nenhuma"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": true,
+    "datas": [
+     "30/11"
+    ]
+   }
+  },
+  {
+   "codigo": "N3",
+   "turma": "NCL69",
+   "cor": "Amarelo",
+   "origem": "ticket real de 03/12, sem dados pessoais",
+   "fatos": {
+    "turma": "NCL69",
+    "hoje": "2026-12-03",
+    "inicio_turma": "2026-11-30",
+    "ultima_atividade": null,
+    "onboarding_concluido": true,
+    "mentorias": [
+     {
+      "data": "2026-11-30",
+      "modulo": 0,
+      "tema": "Abertura",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "0": "sem_visualizacao"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-15",
+     "modulo": 1,
+     "tema": "Precificação e Avaliação de consulta"
+    },
+    "perfil": {
+     "principal_barreira": "falta de tempo"
+    },
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "modulos": {
+     "1": "completo"
+    }
+   },
+   "plano_esperado": {
+    "tipo": "gravacao",
+    "complemento": false,
+    "datas": [
+     "30/11"
+    ]
+   }
+  },
+  {
+   "codigo": "N4",
+   "turma": "NCL68",
+   "cor": "Vermelho",
+   "origem": "ticket real de 03/12, sem dados pessoais",
+   "fatos": {
+    "turma": "NCL68",
+    "hoje": "2026-12-03",
+    "inicio_turma": "2026-10-26",
+    "ultima_atividade": null,
+    "onboarding_concluido": false,
+    "mentorias": [
+     {
+      "data": "2026-10-26",
+      "modulo": 0,
+      "tema": "Abertura",
+      "situacao": "faltou"
+     },
+     {
+      "data": "2026-11-12",
+      "modulo": 1,
+      "tema": "Precificação e Avaliação de consulta",
+      "situacao": "faltou"
+     },
+     {
+      "data": "2026-11-24",
+      "modulo": 2,
+      "tema": "Como avaliar",
+      "situacao": "faltou"
+     }
+    ],
+    "gravacoes": {
+     "0": "indisponivel",
+     "1": "indisponivel",
+     "2": "indisponivel"
+    },
+    "proxima_mentoria": {
+     "data": "2026-12-10",
+     "modulo": 3,
+     "tema": "Como prescrever"
+    },
+    "perfil": null,
+    "motivos": [
+     "falta_mentoria"
+    ],
+    "modulos": {}
+   },
+   "plano_esperado": {
+    "tipo": "onboarding",
+    "complemento": false,
+    "datas": []
+   }
+  }
+ ]
+}

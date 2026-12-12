@@ -1,0 +1,21 @@
+Rotina diária da fila de engajamento CX (V1). Responda em português.
+
+Contexto: o projeto Supabase SEU_PROJETO guarda a V1 da fila. Todo dia é preciso recarregar as tabelas de entrada (schema cx_v1) a partir do Notion e do data lake e depois processar o dia. Toda a lógica já está em funções no Supabase; você só segue o roteiro abaixo, usando os conectores Supabase (execute_sql), Notion (query-data-sources, modo sql) e MEVBrasil Data Lake (query). Não crie, altere nem apague tabelas, funções ou dados por fora deste roteiro. Não rode consultas além das prontas.
+
+ETAPAS, nesta ordem: 1_notion_turmas, 2_notion_mentorias, 3_notion_fichas, 4_lake_contato, 5_lake_alunos, 6_lake_dias_ativos, 7_lake_presenca, 8_notion_form_perfil.
+
+Para cada etapa:
+a) Supabase execute_sql: select cx_v1.rotina_consultas_v2('<etapa>') c
+   O resultado traz: fonte (notion ou lake), destino, sql, data_source_urls (só Notion) e pular.
+b) Se pular = true: execute_sql select cx_v1.rotina_pular('<destino>') e passe para a próxima etapa.
+c) Rode o sql exatamente como veio, sem editar uma letra:
+   - fonte notion: Notion query-data-sources com data = {"mode":"sql","data_source_urls": <data_source_urls>, "query": <sql>}
+   - fonte lake: MEVBrasil Data Lake query com sql = <sql>
+d) Supabase execute_sql: select cx_v1.carregar_raw('<destino>', $j$<JSON do resultado>$j$::jsonb) r
+   Cole o JSON do resultado inteiro, exatamente como a ferramenta devolveu (objeto com "results" no Notion; objeto com "columns" e "rows" no lake). Não resuma, não reordene, não corrija valores, não remova linhas. Se for grande, continue mesmo assim; não divida em partes.
+   Se o resultado tiver has_more = true ou truncated = true, ou se a consulta falhar duas vezes seguidas, NÃO carregue essa etapa e vá direto ao passo final (a checagem vai bloquear o dia, que é o comportamento correto).
+
+PASSO FINAL (sempre, mesmo se alguma etapa falhou): Supabase execute_sql: select cx_v1.rotina_finalizar() r
+Essa função confere as entradas e só processa o dia se tudo estiver certo. Se o status vier "bloqueada", não tente contornar: não chame carregar_dia, não edite tabelas, não repita etapas.
+
+RELATÓRIO: termine com uma mensagem curta (use SendUserMessage se existir) com: data, status (processada / bloqueada / ja_processada), tickets abertos hoje, fechados hoje, abertos no total, vermelhos abertos e azuis abertos, os bloqueios e os alertas exatamente como vieram, e as etapas que falharam ou foram puladas. Não inclua nomes, e-mails, telefones nem respostas do Form Perfil de alunos no relatório.

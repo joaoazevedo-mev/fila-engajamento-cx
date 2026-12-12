@@ -1,0 +1,3 @@
+aluno_id,turma,dias_sem_atividade,sinal_entrada,onboarding_concluido,cor_esperada
+A001,NCL-TESTE,15,,true,amarelo
+A002,NCL-TESTE,3,pagamento_prorrogado,true,vermelho
